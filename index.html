@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>For My Queen ❤️</title>
+  <style>
+    :root {
+      --bg1: #fff5f8;
+      --bg2: #f7f0ff;
+      --rose: #e11d48;
+      --rose-light: #ffe4e6;
+      --purple: #7e22ce;
+      --gold: #d97706;
+      --text: #2b192e;
+      --muted: #6b536e;
+      --card: rgba(255, 255, 255, 0.88);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: linear-gradient(135deg, var(--bg1) 0%, var(--bg2) 50%, #fffbeb 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+    h1, h2, h3, .serif { font-family: Georgia, 'Times New Roman', serif; }
+
+    /* Floating Ambient Hearts */
+    .ambient { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .floater {
+      position: absolute; bottom: -40px; opacity: 0.35;
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.4; }
+      85% { opacity: 0.35; }
+      100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Top Controls */
+    .top-bar {
+      position: fixed; top: 14px; right: 14px; z-index: 50;
+      display: flex; gap: 8px;
+    }
+    .pill-btn {
+      background: rgba(255,255,255,0.92);
+      border: 1px solid #f3d1dc;
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(126, 34, 206, 0.08);
+      transition: transform 0.2s, background 0.2s;
+    }
+    .pill-btn:hover { transform: translateY(-1px); background: #fff; }
+
+    /* Password Gate */
+    #gate {
+      position: fixed; inset: 0; z-index: 100;
+      background: radial-gradient(circle at top, #ffe4ec, #f3e8ff 65%, #fffbeb);
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px; text-align: center;
+    }
+    .gate-card {
+      background: #fff; padding: 36px 28px; border-radius: 28px;
+      max-width: 400px; width: 100%;
+      box-shadow: 0 20px 50px rgba(225, 29, 72, 0.14);
+      border: 1px solid #fce7f3;
+    }
+    .gate-input {
+      width: 100%; padding: 14px; margin: 18px 0 12px;
+      border-radius: 14px; border: 2px solid #fbcfe8;
+      text-align: center; font-size: 20px; letter-spacing: 6px;
+      outline: none;
+    }
+    .gate-input:focus { border-color: var(--rose); }
+
+    /* Buttons */
+    .btn-primary {
+      background: linear-gradient(135deg, var(--rose), var(--purple));
+      color: #fff; border: none; padding: 14px 28px;
+      border-radius: 999px; font-size: 16px; font-weight: 600;
+      cursor: pointer; box-shadow: 0 10px 25px rgba(225, 29, 72, 0.25);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(225, 29, 72, 0.32); }
+    .btn-soft {
+      background: #fff; color: var(--rose); border: 1.5px solid #fbcfe8;
+      padding: 12px 22px; border-radius: 999px; font-size: 15px; font-weight: 600;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .btn-soft:hover { background: var(--rose-light); }
+
+    /* Sections */
+    main { position: relative; z-index: 1; }
+    section {
+      max-width: 920px; margin: 0 auto;
+      padding: 72px 20px; text-align: center;
+    }
+    .badge {
+      display: inline-block; padding: 5px 14px; border-radius: 999px;
+      background: #fce7f3; color: var(--rose);
+      font-size: 12px; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; margin-bottom: 12px;
+    }
+    h2 { font-size: clamp(26px, 5vw, 38px); margin-bottom: 12px; color: #3b0764; }
+    .subtitle { color: var(--muted); max-width: 600px; margin: 0 auto 32px; font-size: 16px; }
+    .glass {
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(251, 207, 232, 0.7);
+      border-radius: 24px; padding: 28px;
+      box-shadow: 0 12px 35px rgba(88, 28, 135, 0.06);
+    }
+
+    /* Section 1: Hero */
+    #sec1 { min-height: 92vh; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+    .pulse-btn { animation: pulse 2s infinite; }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    .hidden { display: none !important; }
+    .fade-in { animation: fadeIn 0.8s ease forwards; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Section 3: 10 Flip Cards */
+    .grid-cards {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px; margin-top: 20px;
+    }
+    .flip-card {
+      background: transparent; height: 165px; perspective: 1000px; cursor: pointer;
+    }
+    .flip-inner {
+      position: relative; width: 100%; height: 100%; text-align: center;
+      transition: transform 0.6s; transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-front, .flip-back {
+      position: absolute; inset: 0; backface-visibility: hidden;
+      border-radius: 20px; padding: 20px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    }
+    .flip-front {
+      background: linear-gradient(135deg, #fff1f2, #f3e8ff);
+      border: 1.5px solid #fbcfe8; font-weight: 700; color: var(--purple);
+    }
+    .flip-back {
+      background: linear-gradient(135deg, var(--rose), var(--purple));
+      color: #fff; transform: rotateY(180deg); font-size: 15px;
+    }
+
+    /* Section 4 & 5: Milestones & Timeline */
+    .timeline { text-align: left; border-left: 3px solid #f472b6; padding-left: 22px; margin: 20px auto; max-width: 650px; }
+    .tl-item { position: relative; margin-bottom: 24px; background: #fff; padding: 18px 20px; border-radius: 18px; border: 1px solid #fce7f3; }
+    .tl-item::before {
+      content: '❤️'; position: absolute; left: -34px; top: 18px;
+      background: #fff; border-radius: 50%; font-size: 14px;
+    }
+    .tl-date { font-size: 12px; font-weight: 700; color: var(--gold); text-transform: uppercase; }
+
+    /* Section 6: Quiz */
+    .quiz-opts { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 16px; }
+
+    /* Section 7: Envelope */
+    .envelope-box {
+      max-width: 580px; margin: 0 auto; cursor: pointer;
+      background: linear-gradient(135deg, #ffe4e6, #f3e8ff);
+      border: 2px dashed #f43f5e; border-radius: 24px; padding: 36px 24px;
+      transition: transform 0.25s;
+    }
+    .envelope-box:hover { transform: scale(1.02); }
+    .letter-paper {
+      max-width: 620px; margin: 0 auto; text-align: left;
+      background: #fffdf9; border: 1px solid #fde68a;
+      border-radius: 20px; padding: 32px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.07);
+      white-space: pre-line; font-size: 16.5px; line-height: 1.8;
+    }
+
+    /* Section 8: 3 Future-Home Promises */
+    .promises-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+    .promise-card {
+      background: #fff; border-radius: 22px; padding: 26px 20px;
+      border: 1.5px solid #fde68a;
+      box-shadow: 0 10px 25px rgba(217, 119, 6, 0.08);
+    }
+
+    /* Section 9: Cake */
+    .cake-wrap { margin: 24px auto; position: relative; width: 220px; height: 170px; }
+    .cake-base {
+      position: absolute; bottom: 0; left: 20px; width: 180px; height: 75px;
+      background: linear-gradient(#f472b6, #db2777); border-radius: 14px 14px 8px 8px;
+    }
+    .cake-top {
+      position: absolute; bottom: 75px; left: 40px; width: 140px; height: 52px;
+      background: linear-gradient(#fbcfe8, #f9a8d4); border-radius: 12px 12px 0 0;
+    }
+    .candles {
+      position: absolute; bottom: 127px; left: 62px; display: flex; gap: 28px;
+    }
+    .candle { width: 10px; height: 32px; background: #fff; border-radius: 4px; position: relative; border: 1px solid #f472b6; }
+    .flame {
+      position: absolute; top: -16px; left: 1px; width: 8px; height: 14px;
+      background: radial-gradient(#fef08a, #f97316); border-radius: 50% 50% 35% 35%;
+      animation: flicker 0.35s infinite alternate;
+    }
+    @keyframes flicker { from { transform: scale(1) rotate(-3deg); } to { transform: scale(1.15) rotate(3deg); } }
+
+    /* Section 10: Final */
+    #sec10 {
+      background: linear-gradient(135deg, #3b0764, #831843);
+      color: #fff; border-radius: 32px; margin-bottom: 48px;
+      padding: 64px 24px;
+    }
+    #sec10 h2 { color: #fde68a; }
+
+    /* Customize Modal */
+    #modal {
+      position: fixed; inset: 0; z-index: 120; background: rgba(20,10,25,0.65);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-body {
+      background: #fff; border-radius: 24px; max-width: 620px; width: 100%;
+      max-height: 85vh; overflow-y: auto; padding: 26px; text-align: left;
+    }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; color: var(--purple); }
+    .field input, .field textarea {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #d8b4fe; font-family: inherit;
+    }
+
+    canvas#fx { position: fixed; inset: 0; pointer-events: none; z-index: 90; }
+  </style>
+</head>
+<body>
+
+<canvas id="fx"></canvas>
+<div class="ambient" id="ambient"></div>
+
+<!-- Top Controls -->
+<div class="top-bar">
+  <button class="pill-btn" id="musicBtn" onclick="toggleMusic()">🎵 Play Music</button>
+  <button class="pill-btn" onclick="openEditor()">✏️ Customize</button>
+</div>
+
+<!-- Password Gate -->
+<div id="gate">
+  <div class="gate-card">
+    <div style="font-size:40px;">💌</div>
+    <h2 style="margin-top:8px;">Private Birthday Surprise</h2>
+    <p style="color:var(--muted); font-size:14px;">Enter our special date code to unlock your gift (Hint: 0412)</p>
+    <input type="password" id="passInput" class="gate-input" maxlength="10" placeholder="••••" />
+    <p id="passErr" style="color:var(--rose); font-size:13px; margin-bottom:10px;" class="hidden">Oops, try our special date: 0412 ❤️</p>
+    <button class="btn-primary" style="width:100%;" onclick="unlockGate()">Unlock Surprise ❤️</button>
+  </div>
+</div>
+
+<main>
+  <!-- Section 1: Secret Invitation -->
+  <section id="sec1">
+    <span class="badge">December 4 • Just For You</span>
+    <div id="inviteBox" class="glass" style="max-width:560px;">
+      <p style="font-size:18px; color:var(--muted); margin-bottom:18px;">Someone has prepared something special for you...</p>
+      <button class="btn-primary pulse-btn" onclick="revealBirthday()">Open Your Surprise ❤️</button>
+    </div>
+    <div id="birthdayReveal" class="hidden fade-in" style="max-width:640px;">
+      <div style="font-size:52px; margin-bottom:8px;">🎉👑🎂</div>
+      <h1 style="font-size:clamp(34px,6vw,54px); color:var(--rose); margin-bottom:12px;">Happy Birthday, My Love! ❤️</h1>
+      <p class="subtitle">Today is all about celebrating the most wonderful woman in my world. Scroll down slowly—every section holds a piece of my heart for you.</p>
+      <a href="#sec2" class="btn-soft" style="text-decoration:none; display:inline-block;">Start Your Journey ↓</a>
+    </div>
+  </section>
+
+  <!-- Section 2: Funny Security Check -->
+  <section id="sec2">
+    <span class="badge">Section 02 • Security Clearance</span>
+    <h2>Funny Security Check 😂</h2>
+    <p class="subtitle">Before accessing the rest of your gift, our system must verify your identity.</p>
+    <div class="glass" style="max-width:580px; margin:0 auto;">
+      <p id="secQuestion" style="font-size:19px; font-weight:700; margin-bottom:18px;">Are you really the most beautiful and annoying person in my life?</p>
+      <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+        <button class="btn-primary" onclick="securityAnswer(1)">Obviously YES!</button>
+        <button class="btn-soft" onclick="securityAnswer(2)">Do I have another option?</button>
+      </div>
+      <p id="secReply" style="margin-top:18px; font-weight:600; color:var(--purple);"></p>
+    </div>
+  </section>
+
+  <!-- Section 3: 10 Flip Cards -->
+  <section id="sec3">
+    <span class="badge">Section 03 • Tap Each Card</span>
+    <h2>10 Reasons Why You Are Special ❤️</h2>
+    <p class="subtitle">Tap every card to flip it and uncover why I adore you.</p>
+    <div class="grid-cards" id="reasonsGrid"></div>
+  </section>
+
+  <!-- Section 4: Favorite Moments & Milestones -->
+  <section id="sec4">
+    <span class="badge">Section 04 • Cherished Moments</span>
+    <h2>"Some moments are temporary, but the memories stay forever."</h2>
+    <p class="subtitle">Even without a photo album here, every laugh, late-night talk, and dream we share lives vividly in my heart.</p>
+    <div class="grid-cards" id="momentsGrid"></div>
+  </section>
+
+  <!-- Section 5: Our Love Story Timeline -->
+  <section id="sec5">
+    <span class="badge">Section 05 • Our Journey</span>
+    <h2>Our Love Story 💌</h2>
+    <p class="subtitle">Every chapter that brought us here—and the home we are building ahead.</p>
+    <div class="timeline" id="timelineBox"></div>
+  </section>
+
+  <!-- Section 6: Funny Relationship Quiz -->
+  <section id="sec6">
+    <span class="badge">Section 06 • Couple Trivia</span>
+    <h2>Funny Relationship Quiz 🤣</h2>
+    <p class="subtitle">Answer honestly—no cheating!</p>
+    <div class="glass" style="max-width:580px; margin:0 auto;" id="quizBox"></div>
+  </section>
+
+  <!-- Section 7: Personal Love Letter -->
+  <section id="sec7">
+    <span class="badge">Section 07 • From My Heart</span>
+    <h2>A Personal Love Letter ❤️</h2>
+    <p class="subtitle">Tap the sealed envelope below to read what my heart wants to tell you today.</p>
+    <div id="envelopeClosed" class="envelope-box" onclick="openLetter()">
+      <div style="font-size:52px;">✉️❤️</div>
+      <h3 style="margin-top:8px; color:var(--rose);">Tap to Break the Wax Seal</h3>
+      <p style="font-size:14px; color:var(--muted);">Written exclusively for my wife on December 4</p>
+    </div>
+    <div id="letterOpen" class="letter-paper hidden fade-in"></div>
+  </section>
+
+  <!-- Section 8: 3 Promises (Distance Now -> Future Home Together) -->
+  <section id="sec8">
+    <span class="badge">Section 08 • My Vows To You</span>
+    <h2>3 Things I Promise You 🤝</h2>
+    <p class="subtitle">Even while we aren't under the same roof yet, my heart is already building our future home together.</p>
+    <div class="promises-grid" id="promisesGrid"></div>
+  </section>
+
+  <!-- Section 9: Birthday Cake Surprise -->
+  <section id="sec9">
+    <span class="badge">Section 09 • Make A Wish</span>
+    <h2>Your Birthday Cake Surprise 🎂</h2>
+    <p class="subtitle">Close your eyes, make a wish for our year ahead, and blow out the candles!</p>
+    <div class="cake-wrap">
+      <div class="candles" id="candlesBox">
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+      </div>
+      <div class="cake-top"></div>
+      <div class="cake-base"></div>
+    </div>
+    <button class="btn-primary" id="wishBtn" onclick="blowCandles()">Make a Wish and Blow the Candles! 🌬️✨</button>
+    <p id="wishMsg" style="margin-top:16px; font-weight:700; color:var(--rose); font-size:18px;"></p>
+  </section>
+
+  <!-- Section 10: Final Surprise -->
+  <section id="sec10">
+    <span class="badge" style="background:rgba(255,255,255,0.15); color:#fde68a;">Section 10 • Forever & Always</span>
+    <h2 style="font-size:clamp(24px,4.5vw,36px); margin-bottom:20px;">
+      "If I had to choose you all over again, I would still choose you. Every single time."
+    </h2>
+    <p style="max-width:640px; margin:0 auto 24px; font-size:18px; color:#fce7f3; line-height:1.8;" id="finalBody">
+      Happy Birthday, My Beautiful Wife. Thank you for being part of my life. Even when distance separates our days right now, every step I take is toward the home and life we will share together. I hope this new year brings you happiness, peace, success, and everything your heart wishes for. I love you, today and always. ❤️
+    </p>
+    <div style="font-size:28px; font-family:Georgia,serif; color:#fde68a; font-weight:700;">Forever Yours ❤️</div>
+  </section>
+</main>
+
+<!-- Customization Modal -->
+<div id="modal" class="hidden">
+  <div class="modal-body">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+      <h3>✏️ Personalize Your Wife's Gift</h3>
+      <button class="pill-btn" onclick="closeEditor()">✕ Close</button>
+    </div>
+    <div class="field">
+      <label>Secret Entrance Password</label>
+      <input id="edPass" type="text" />
+    </div>
+    <div class="field">
+      <label>Love Letter Message (Section 7)</label>
+      <textarea id="edLetter" rows="6"></textarea>
+    </div>
+    <div class="field">
+      <label>10 Reasons Why She Is Special (One per line)</label>
+      <textarea id="edReasons" rows="6"></textarea>
+    </div>
+    <div class="field">
+      <label>3 Promises (One per line)</label>
+      <textarea id="edPromises" rows="4"></textarea>
+    </div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+      <button class="btn-primary" onclick="saveEdits()">Save Preview</button>
+      <button class="btn-soft" onclick="downloadCustomHTML()">⬇️ Download Ready index.html</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const DEFAULT_DATA = {
+    password: "0412",
+    reasons: [
+      "Your smile instantly melts away my hardest days.",
+      "The way you care so deeply even from afar.",
+      "Your strength, patience, and gentle heart.",
+      "How you make even ordinary phone calls feel magical.",
+      "Your laugh—my absolute favorite sound in the world.",
+      "The way you believe in me and push me to grow.",
+      "Your little dramatic reactions that always make me smile.",
+      "How safe and understood I feel whenever I talk to you.",
+      "Your beauty inside and out that amazes me every single day.",
+      "Because being your husband is my greatest blessing."
+    ],
+    moments: [
+      { title: "Our First Deep Conversation ✨", desc: "The moment I realized talking to you felt like coming home." },
+      { title: "Late-Night Laughs 🌙", desc: "Hours passing like minutes while we talked about everything and nothing." },
+      { title: "Dreaming About Our Future Home 🏡", desc: "Planning the peaceful, joyful life we will soon build under one roof." }
+    ],
+    timeline: [
+      { date: "Chapter 01", title: "How Our Story Started", text: "Two paths crossed, and quietly, everything in my world changed for the better." },
+      { date: "Chapter 02", title: "Our Beautiful Moments", text: "Every shared smile, voice note, and celebration that made us closer." },
+      { date: "Chapter 03", title: "Funny Memories", text: "Playful arguments, stubborn standoffs, and laughing five minutes later." },
+      { date: "Chapter 04", title: "Distance & Patience", text: "Not living in the same home yet taught us how strong and real our bond truly is." },
+      { date: "Chapter 05", title: "Choosing Each Other Always", text: "Looking forward to the day distance ends and our shared home begins." }
+    ],
+    letter: `My Dearest Wife,\n\nHappy Birthday, my love! ❤️\n\nEven though we are not living under the same roof right now, you are the closest person to my heart every single second of the day. Every morning I wake up grateful that you are mine, and every night I look forward to the future whe
